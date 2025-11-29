@@ -11,7 +11,7 @@ const quickLinks = [
 ];
 
 const locations = [
-  { name: "Presto Stake House", hours: "11AM-2AM" },
+  { name: "Presto Stake House", hours: "12PM-12AM" },
 ];
 
 export function Footer() {

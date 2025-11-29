@@ -11,7 +11,7 @@ const locations = [
     address: "DHA Phase 2, Central Park",
     city: "Islamabad, Pakistan",
     phone: "+923481551272",
-    hours: "11AM - 2AM Daily",
+    hours: "12PM - 12AM Daily",
     isNew: false,
   },
 ];
