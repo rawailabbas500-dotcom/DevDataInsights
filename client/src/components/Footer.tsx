@@ -11,9 +11,7 @@ const quickLinks = [
 ];
 
 const locations = [
-  { name: "Downtown SF", hours: "9AM-10PM" },
-  { name: "Marina District", hours: "10AM-9PM" },
-  { name: "Berkeley", hours: "8AM-11PM" },
+  { name: "Presto Stake House", hours: "11AM-2AM" },
 ];
 
 export function Footer() {
