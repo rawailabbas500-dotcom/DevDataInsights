@@ -7,29 +7,11 @@ import shopImage from "@assets/generated_images/trendy_boba_shop_interior.png";
 const locations = [
   {
     id: "1",
-    name: "Downtown",
-    address: "123 Main Street, Suite 100",
-    city: "San Francisco, CA 94102",
-    phone: "(415) 555-0123",
-    hours: "9AM - 10PM Daily",
-    isNew: false,
-  },
-  {
-    id: "2",
-    name: "Marina District",
-    address: "456 Chestnut Street",
-    city: "San Francisco, CA 94123",
-    phone: "(415) 555-0456",
-    hours: "10AM - 9PM Daily",
-    isNew: true,
-  },
-  {
-    id: "3",
-    name: "Berkeley",
-    address: "789 Telegraph Ave",
-    city: "Berkeley, CA 94704",
-    phone: "(510) 555-0789",
-    hours: "8AM - 11PM Daily",
+    name: "Presto Stake House",
+    address: "DHA Phase 2",
+    city: "Islamabad, Pakistan",
+    phone: "+92 51 XXXX XXXX",
+    hours: "9AM - 11PM Daily",
     isNew: false,
   },
 ];
@@ -116,14 +98,6 @@ export function LocationSection() {
               </Card>
             ))}
 
-            <Card className="bg-muted/50 border-dashed">
-              <CardContent className="p-6 text-center">
-                <h3 className="font-semibold mb-2">More Locations Coming Soon!</h3>
-                <p className="text-sm text-muted-foreground">
-                  We're expanding to new neighborhoods. Stay tuned!
-                </p>
-              </CardContent>
-            </Card>
           </div>
         </div>
 
