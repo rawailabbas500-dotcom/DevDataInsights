@@ -10,8 +10,8 @@ const locations = [
     name: "Presto Stake House",
     address: "DHA Phase 2",
     city: "Islamabad, Pakistan",
-    phone: "+92 51 XXXX XXXX",
-    hours: "9AM - 11PM Daily",
+    phone: "+923481551272",
+    hours: "11AM - 2AM Daily",
     isNew: false,
   },
 ];
