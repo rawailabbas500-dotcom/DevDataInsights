@@ -35,13 +35,14 @@ export function About() {
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
                 Presto started with a simple mission: to bring the authentic taste of 
-                Taiwanese boba tea to our community. Founded in 2020 by tea enthusiasts 
-                who couldn't find the perfect cup, we set out to create something special.
+                premium boba tea to Islamabad. Located in DHA Phase 2, Central Park, 
+                we opened our doors as a stake house dedicated to crafting the perfect 
+                bubble tea experience.
               </p>
               <p>
                 We import our tea leaves directly from Taiwan, cook our tapioca pearls 
                 fresh every few hours, and never use artificial flavors. The result? 
-                A cup of boba that's worth the hype.
+                A cup of boba that's worth the hype, served with premium stakes and snacks.
               </p>
               <p className="font-semibold text-foreground text-lg">
                 "Life's too short for bad boba."
