@@ -1,103 +1,83 @@
-import { Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import chefImage from "@assets/generated_images/chef_cooking_in_kitchen.png";
+import { Leaf, Heart, Award } from "lucide-react";
+import shopImage from "@assets/generated_images/trendy_boba_shop_interior.png";
 
-const awards = [
-  { name: "Michelin Star", year: "2023" },
-  { name: "James Beard Nominee", year: "2022" },
-  { name: "Best Fine Dining", year: "2024" },
-];
-
-const pressQuotes = [
+const values = [
   {
-    quote: "A masterclass in refined elegance and bold flavors.",
-    publication: "The New York Times",
+    icon: Leaf,
+    title: "Fresh Ingredients",
+    description: "We source premium tea leaves and make our tapioca pearls fresh daily in-house.",
   },
   {
-    quote: "La Maison redefines what fine dining can be.",
-    publication: "Food & Wine",
+    icon: Heart,
+    title: "Made with Love",
+    description: "Every drink is handcrafted to order, ensuring the perfect balance of flavors.",
+  },
+  {
+    icon: Award,
+    title: "Quality First",
+    description: "No artificial flavors or colors. Just real ingredients for authentic taste.",
   },
 ];
 
 export function About() {
   return (
-    <section id="about" className="py-16 md:py-24 lg:py-32 bg-card" data-testid="about-section">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="relative">
-            <img
-              src={chefImage}
-              alt="Chef at work"
-              className="w-full rounded-md"
-            />
-            <div className="absolute -bottom-6 -right-6 hidden md:block">
-              <Card className="p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-chart-4 text-chart-4" />
-                    ))}
-                  </div>
-                  <span className="text-sm text-muted-foreground">4.9 Rating</span>
-                </div>
-              </Card>
-            </div>
-          </div>
-
-          <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground mb-3">
+    <section id="about" className="py-12 md:py-24 bg-card" data-testid="about-section">
+      <div className="max-w-6xl mx-auto px-4 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div className="order-2 lg:order-1">
+            <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground mb-2 font-medium">
               Our Story
             </p>
-            <h2 className="font-serif text-3xl md:text-5xl font-light tracking-tight mb-6" data-testid="text-about-title">
-              A Passion for Excellence
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6" data-testid="text-about-title">
+              Crafted with Passion
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Founded in 2018 by Chef Isabella Laurent, La Maison represents the culmination
-                of a lifelong dedication to the culinary arts. After training in Paris, Lyon,
-                and Copenhagen, Chef Laurent brought her vision to life: a restaurant where
-                every detail contributes to an unforgettable experience.
+                Presto started with a simple mission: to bring the authentic taste of 
+                Taiwanese boba tea to our community. Founded in 2020 by tea enthusiasts 
+                who couldn't find the perfect cup, we set out to create something special.
               </p>
               <p>
-                Our kitchen celebrates the bounty of local farmers and artisans, transforming
-                the finest seasonal ingredients into dishes that honor tradition while
-                embracing innovation. From our house-made pastas to our carefully curated
-                wine list, every element is chosen with intention and care.
+                We import our tea leaves directly from Taiwan, cook our tapioca pearls 
+                fresh every few hours, and never use artificial flavors. The result? 
+                A cup of boba that's worth the hype.
               </p>
-              <p className="font-serif italic text-foreground">
-                "Cooking is an act of love, and every plate that leaves our kitchen carries
-                a piece of our soul."
+              <p className="font-semibold text-foreground text-lg">
+                "Life's too short for bad boba."
               </p>
-              <p className="text-sm">— Chef Isabella Laurent</p>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              {awards.map((award) => (
-                <Card key={award.name} className="px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <Star className="h-4 w-4 text-chart-4" />
-                    <div>
-                      <p className="text-sm font-medium">{award.name}</p>
-                      <p className="text-xs text-muted-foreground">{award.year}</p>
-                    </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+              {values.map((value, index) => (
+                <div key={index} className="text-center sm:text-left">
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary mb-3">
+                    <value.icon className="h-6 w-6" />
                   </div>
-                </Card>
+                  <h3 className="font-semibold mb-1">{value.title}</h3>
+                  <p className="text-sm text-muted-foreground">{value.description}</p>
+                </div>
               ))}
             </div>
           </div>
-        </div>
 
-        <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {pressQuotes.map((quote, index) => (
-            <Card key={index}>
-              <CardContent className="p-8">
-                <p className="font-serif text-xl md:text-2xl italic mb-4">
-                  "{quote.quote}"
-                </p>
-                <p className="text-sm text-muted-foreground">— {quote.publication}</p>
-              </CardContent>
-            </Card>
-          ))}
+          <div className="order-1 lg:order-2">
+            <div className="relative">
+              <img
+                src={shopImage}
+                alt="Inside Presto boba shop"
+                className="w-full rounded-lg"
+              />
+              <div className="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6">
+                <Card className="shadow-lg">
+                  <CardContent className="p-4 md:p-6">
+                    <div className="text-3xl md:text-4xl font-bold text-primary">5K+</div>
+                    <p className="text-sm text-muted-foreground">Happy customers weekly</p>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -5,10 +5,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { MenuSection } from "@/components/MenuSection";
-import { ReservationForm } from "@/components/ReservationForm";
-import { Gallery } from "@/components/Gallery";
+import { CustomizeSection } from "@/components/CustomizeSection";
+import { LocationSection } from "@/components/LocationSection";
 import { About } from "@/components/About";
-import { Location } from "@/components/Location";
 import { Footer } from "@/components/Footer";
 
 function App() {
@@ -20,10 +19,9 @@ function App() {
           <main>
             <Hero />
             <MenuSection />
-            <ReservationForm />
-            <Gallery />
+            <CustomizeSection />
             <About />
-            <Location />
+            <LocationSection />
           </main>
           <Footer />
         </div>

@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { SiInstagram } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { label: "Menu", href: "#menu" },
-  { label: "Reservations", href: "#reservations" },
-  { label: "Gallery", href: "#gallery" },
+  { label: "Drinks", href: "#drinks" },
+  { label: "Customize", href: "#customize" },
+  { label: "Locations", href: "#locations" },
   { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export function Navigation() {
@@ -40,16 +40,16 @@ export function Navigation() {
         }`}
         data-testid="navigation"
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
+        <div className="max-w-6xl mx-auto px-4 md:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
             <a
               href="#"
-              className={`font-serif text-2xl md:text-3xl tracking-tight ${
+              className={`text-2xl md:text-3xl font-bold tracking-tight ${
                 isScrolled ? "text-foreground" : "text-white"
               }`}
               data-testid="link-logo"
             >
-              La Maison
+              presto<span className="text-chart-3">.</span>
             </a>
 
             <div className="hidden md:flex items-center gap-8">
@@ -67,17 +67,29 @@ export function Navigation() {
               ))}
             </div>
 
-            <div className="hidden md:block">
+            <div className="hidden md:flex items-center gap-4">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`transition-colors hover:opacity-80 ${
+                  isScrolled ? "text-foreground" : "text-white"
+                }`}
+                aria-label="Instagram"
+                data-testid="link-instagram-nav"
+              >
+                <SiInstagram className="h-5 w-5" />
+              </a>
               <Button
-                onClick={() => scrollToSection("#reservations")}
+                onClick={() => scrollToSection("#drinks")}
                 className={
                   isScrolled
                     ? ""
                     : "bg-white/20 backdrop-blur-md border-white/30 text-white hover:bg-white/30"
                 }
-                data-testid="button-reserve-nav"
+                data-testid="button-order-nav"
               >
-                Reserve a Table
+                Order Now
               </Button>
             </div>
 
@@ -103,7 +115,7 @@ export function Navigation() {
               <button
                 key={link.label}
                 onClick={() => scrollToSection(link.href)}
-                className="font-serif text-3xl hover:text-muted-foreground transition-colors"
+                className="text-3xl font-bold hover:text-muted-foreground transition-colors"
                 data-testid={`link-mobile-${link.label.toLowerCase()}`}
               >
                 {link.label}
@@ -111,11 +123,11 @@ export function Navigation() {
             ))}
             <Button
               size="lg"
-              onClick={() => scrollToSection("#reservations")}
+              onClick={() => scrollToSection("#drinks")}
               className="mt-4"
-              data-testid="button-reserve-mobile"
+              data-testid="button-order-mobile"
             >
-              Reserve a Table
+              Order Now
             </Button>
           </div>
         </div>

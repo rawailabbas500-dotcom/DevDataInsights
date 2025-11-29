@@ -1,14 +1,19 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { SiInstagram, SiFacebook } from "react-icons/si";
+import { SiInstagram, SiTiktok, SiFacebook } from "react-icons/si";
 
 const quickLinks = [
-  { label: "Menu", href: "#menu" },
-  { label: "Reservations", href: "#reservations" },
-  { label: "Gallery", href: "#gallery" },
+  { label: "Drinks", href: "#drinks" },
+  { label: "Customize", href: "#customize" },
+  { label: "Locations", href: "#locations" },
   { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+];
+
+const locations = [
+  { name: "Downtown SF", hours: "9AM-10PM" },
+  { name: "Marina District", hours: "10AM-9PM" },
+  { name: "Berkeley", hours: "8AM-11PM" },
 ];
 
 export function Footer() {
@@ -30,33 +35,43 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-card border-t" data-testid="footer">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 py-12 md:py-16">
+    <footer className="bg-foreground text-background" data-testid="footer">
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           <div className="lg:col-span-1">
-            <a href="#" className="font-serif text-2xl tracking-tight" data-testid="link-footer-logo">
-              La Maison
+            <a href="#" className="text-2xl font-bold tracking-tight" data-testid="link-footer-logo">
+              presto<span className="text-chart-3">.</span>
             </a>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Fine dining in the heart of Chelsea. Experience culinary artistry
-              in an atmosphere of timeless elegance.
+            <p className="mt-4 text-sm text-background/70 leading-relaxed">
+              Fresh boba tea made with premium ingredients. 
+              Come find your new favorite drink!
             </p>
             <div className="flex gap-4 mt-6">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="text-background/70 hover:text-background transition-colors"
                 aria-label="Instagram"
                 data-testid="link-instagram"
               >
                 <SiInstagram className="h-5 w-5" />
               </a>
               <a
+                href="https://tiktok.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-background/70 hover:text-background transition-colors"
+                aria-label="TikTok"
+                data-testid="link-tiktok"
+              >
+                <SiTiktok className="h-5 w-5" />
+              </a>
+              <a
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="text-background/70 hover:text-background transition-colors"
                 aria-label="Facebook"
                 data-testid="link-facebook"
               >
@@ -66,13 +81,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-medium mb-4">Quick Links</h4>
+            <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <button
                     onClick={() => scrollToSection(link.href)}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm text-background/70 hover:text-background transition-colors"
                     data-testid={`link-footer-${link.label.toLowerCase()}`}
                   >
                     {link.label}
@@ -83,22 +98,25 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-medium mb-4">Hours</h4>
-            <div className="space-y-2 text-sm text-muted-foreground">
-              <p>Mon - Thu: 5PM - 10PM</p>
-              <p>Fri - Sat: 5PM - 11PM</p>
-              <p>Sunday: 4PM - 9PM</p>
+            <h4 className="font-semibold mb-4">Locations</h4>
+            <div className="space-y-3 text-sm text-background/70">
+              {locations.map((loc) => (
+                <div key={loc.name}>
+                  <p className="text-background">{loc.name}</p>
+                  <p className="text-xs">{loc.hours}</p>
+                </div>
+              ))}
             </div>
           </div>
 
           <div>
-            <h4 className="font-medium mb-4">Newsletter</h4>
-            <p className="text-sm text-muted-foreground mb-4">
-              Stay updated with seasonal menus and exclusive events.
+            <h4 className="font-semibold mb-4">Stay Updated</h4>
+            <p className="text-sm text-background/70 mb-4">
+              Get notified about new flavors and exclusive deals!
             </p>
             {isSubscribed ? (
               <p className="text-sm text-chart-2" data-testid="text-subscribed">
-                Thank you for subscribing!
+                Thanks for subscribing!
               </p>
             ) : (
               <form onSubmit={handleSubscribe} className="flex gap-2">
@@ -108,24 +126,28 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="flex-1"
+                  className="flex-1 bg-background/10 border-background/20 text-background placeholder:text-background/50"
                   data-testid="input-newsletter"
                 />
-                <Button type="submit" size="default" data-testid="button-subscribe">
-                  Subscribe
+                <Button 
+                  type="submit" 
+                  className="bg-background text-foreground hover:bg-background/90"
+                  data-testid="button-subscribe"
+                >
+                  Join
                 </Button>
               </form>
             )}
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} La Maison. All rights reserved.</p>
+        <div className="mt-12 pt-8 border-t border-background/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-background/50">
+          <p>&copy; {new Date().getFullYear()} Presto Boba. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-foreground transition-colors" data-testid="link-privacy">
+            <a href="#" className="hover:text-background transition-colors" data-testid="link-privacy">
               Privacy Policy
             </a>
-            <a href="#" className="hover:text-foreground transition-colors" data-testid="link-terms">
+            <a href="#" className="hover:text-background transition-colors" data-testid="link-terms">
               Terms of Service
             </a>
           </div>

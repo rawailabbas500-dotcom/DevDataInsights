@@ -1,109 +1,112 @@
-# Design Guidelines: Modern Restaurant Website
+# Design Guidelines: Presto Boba Tea Shop
 
 ## Design Approach
-**Reference-Based**: Drawing from high-end hospitality (Eleven Madison Park, Noma) and boutique hotel aesthetics, combined with Airbnb Experiences' booking clarity. Emphasis on large-format food photography, generous whitespace, and refined typography that conveys sophistication.
+**Reference-Based**: Drawing inspiration from Instagram's visual grid energy, Glossier's playful minimalism, and trendy beverage brands like Dutch Bros and Gong Cha. Emphasis on bold typography, dynamic layouts, product photography hero shots, and shareable visual moments that drive social engagement.
 
 ## Typography System
-- **Display**: Playfair Display or Cormorant Garamond (serif for elegance)
-  - H1: text-5xl md:text-7xl font-normal tracking-tight (Hero headlines)
-  - H2: text-3xl md:text-5xl font-light (Section headers)
-  - H3: text-xl md:text-2xl font-normal (Menu categories)
-- **Body**: Inter or Montserrat (clean sans-serif)
+- **Display**: Poppins or Quicksand (rounded, friendly sans-serif)
+  - H1: text-6xl md:text-8xl font-bold tracking-tight (Hero, brand name)
+  - H2: text-4xl md:text-6xl font-semibold (Section headers, drink categories)
+  - H3: text-2xl md:text-3xl font-medium (Drink names)
+- **Body**: Inter or DM Sans (clean, modern readability)
   - Default: text-base md:text-lg leading-relaxed (Descriptions)
-  - Small: text-sm (Metadata, hours, details)
-- **Accents**: Italicized serif for special menu items, awards
+  - Small: text-sm font-medium (Labels, ingredients, add-ons)
+- **Accents**: All-caps labels for categories, playful italic for flavor descriptions
 
 ## Layout System
-**Spacing Primitives**: Tailwind units of 4, 8, 12, 16, 24, 32
-- Section padding: py-16 md:py-24 lg:py-32
-- Content containers: max-w-7xl mx-auto px-6 md:px-8
-- Card spacing: p-8 md:p-12
-- Grid gaps: gap-8 md:gap-12
+**Spacing Primitives**: Tailwind units of 2, 4, 8, 16, 24
+- Section padding: py-12 md:py-24
+- Content containers: max-w-6xl mx-auto px-4 md:px-8
+- Card spacing: p-6 md:p-8
+- Grid gaps: gap-4 md:gap-8
 
 ## Core Sections & Components
 
 ### Navigation
-- Transparent overlay on hero, transitions to solid on scroll
-- Logo left, navigation links center (Menu, Reservations, Gallery, About, Contact)
-- Reservation CTA button right (blurred background when over hero image)
-- Mobile: Hamburger menu with full-screen overlay
+- Sticky header with playful logo left
+- Menu links center: Drinks, Customize, Locations, Order Now
+- Instagram icon + Order CTA button right
+- Mobile: Slide-in menu with drink category previews
 
 ### Hero Section
-- Full-viewport height (min-h-screen) with parallax scroll effect
-- Large hero image: Signature dish or elegant dining room ambiance
-- Centered typography: Restaurant name (H1) + tagline + primary CTA
-- CTAs with backdrop-blur-md bg-white/10 treatment
-- Subtle scroll indicator at bottom
+- Full-viewport (min-h-screen) vibrant product photography: Close-up of signature boba drink with condensation, colorful pearls, aesthetic straw angle
+- Bold, oversized brand name (H1) overlapping image edge
+- Tagline: "Bubble Tea, Elevated" or similar
+- Dual CTAs: "Explore Menu" (blurred background) + "Find Us"
+- Animated floating boba pearls as decorative elements
 
-### Menu Display
-- Section with category tabs or vertical navigation
-- Two-column grid layout: Item name + description left, price right
-- Categories as H3 headers with decorative divider lines
-- Featured dishes: Larger cards with food photography (grid-cols-1 md:grid-cols-2)
-- Dietary badges (GF, V, VG) as small pills
-- PDF download link for full menu
+### Drink Menu
+- Category filter pills at top (Fruit Tea, Milk Tea, Specialty, Seasonal)
+- Three-column grid layout on desktop (grid-cols-1 md:grid-cols-2 lg:grid-cols-3)
+- Drink cards with overhead product shots, drink name, brief flavor description, price
+- Quick customization icons underneath (sweetness, ice, toppings)
+- "Build Your Own" featured card with custom illustration
 
-### Reservation Section
-- Integrated booking form (Date picker, time slots, party size, special requests)
-- Two-column: Form left, restaurant information right (hours, phone, policies)
-- Availability calendar with touch-friendly date selection
-- Form validation with inline error messaging
-- Success confirmation with booking details
+### Customization Builder
+- Interactive section showcasing drink personalization
+- Visual selector interface: Base drink image + topping overlays
+- Step-by-step layout: Choose base → Select sweetness → Add toppings → Pick size
+- Real-time drink visualization updating with selections
+- Price calculator displaying as options change
+- "Add to Order" CTA
 
-### Gallery
-- Masonry grid layout (3-4 columns desktop, 2 mobile)
-- Mix of food photography, interior shots, team at work
-- Lightbox modal on image click with navigation arrows
-- Images: 8-12 curated photos showcasing atmosphere and cuisine
+### Instagram Gallery
+- Full-width masonry grid (4 columns desktop, 2 mobile)
+- Mix of customer-tagged photos and branded content
+- Prominent "Tag us @prestoboba" CTA overlay
+- Live Instagram feed integration showing latest posts
+- Strategic use of user-generated content for authenticity
 
-### About/Story Section
-- Split layout: Chef photo/kitchen action left, narrative text right
-- Awards and recognition badges displayed as grid
-- Press quotes with publication logos
-- Optional: Video background of kitchen activity (muted autoplay)
+### Locations Section
+- Two-column split: Map embed left, location cards right
+- Each location card: Address, hours, phone, "Get Directions" link
+- Store photos showing interior vibe
+- "Opening Soon" badges for upcoming locations
 
-### Location & Contact
-- Two-column: Embedded map left, contact details right
-- Address, phone, email, hours clearly formatted
-- Social media links (Instagram, Facebook prominent for food photos)
-- Parking and transit directions
+### Story/About
+- Split layout with founder photo or shop interior action shot
+- Mission statement emphasizing quality ingredients, community
+- Ingredient sourcing highlights (organic tea, house-made pearls)
+- Awards or press features displayed as badge grid
 
 ### Footer
-- Three-column: Quick links, Hours, Newsletter signup
-- Social proof: Instagram feed preview (4 recent photos)
-- Copyright, privacy policy, accessibility statement
+- Four-column layout: Quick links, Locations, Connect (social), Newsletter
+- Instagram preview grid (6 recent photos)
+- Email signup with playful microcopy
+- Allergen info + nutritional guide links
 
 ## Interactive Patterns
-- Smooth scroll between sections (scroll-behavior: smooth)
-- Hover states on menu items reveal full descriptions
-- Image zoom on hover in gallery
-- Form fields with floating labels
-- Loading states for reservation form submission
-- Toast notifications for form success/errors
+- Drink cards lift on hover with subtle shadow
+- Category filters slide and highlight active selection
+- Customization builder shows real-time updates
+- Smooth scroll navigation between sections
+- Toast notifications for newsletter signup
+- Image lightbox for gallery with swipe navigation
 
 ## Icons
-**Library**: Heroicons (outline style for sophistication)
-- Reservations: calendar
+**Library**: Heroicons (rounded style for friendliness)
+- Customization: adjustments, sparkles
 - Location: map-pin
-- Phone: phone
-- Menu: document-text
 - Instagram: camera
-- Awards: star
+- Ice level: snowflake variants
+- Sweetness: beaker/droplet
+- Toppings: circle-stack
 
 ## Images
-**Critical photographic content**:
-1. **Hero**: Full-width hero image of signature dish with elegant plating or atmospheric dining room (high-resolution, professionally shot)
-2. **Menu Featured Items**: 4-6 hero dishes with professional food photography
-3. **Gallery**: 10-12 images mixing food close-ups, dining room ambiance, chef portraits, wine cellar
-4. **About**: Chef portrait and kitchen action shots
-5. **Footer Instagram**: 4 recent social media food photos
+**Critical Visual Content**:
+1. **Hero**: Full-width close-up of signature boba drink (condensation droplets, vibrant liquid, perfect pearl visibility, artful composition)
+2. **Drink Menu**: 8-12 overhead product shots per drink, consistent styling with garnish and props
+3. **Customization Builder**: Base drink images with transparent topping overlays
+4. **Instagram Gallery**: 12-16 mixed customer + branded photos showing drinks in lifestyle contexts
+5. **Location Photos**: 2-3 per store showing interior atmosphere and counter setup
+6. **About**: Founder/team photo or behind-counter action shot
 
-All images should be high-quality, professionally lit, with consistent warm tones suggesting ambiance and appetite appeal.
+All imagery should be bright, high-contrast, shareable-quality with consistent styling. Product shots use natural light, minimal props, clean backgrounds.
 
 ## Accessibility
-- Semantic HTML throughout (nav, main, section, article)
-- Alt text for all food and atmosphere photography
-- Focus indicators: ring-2 ring-offset-4
-- ARIA labels for icon-only elements
-- Form labels properly associated with inputs
-- Minimum 4.5:1 contrast for all text
+- Semantic structure with proper heading hierarchy
+- Alt text describing drink appearances and ingredients
+- Focus states: ring-2 ring-offset-2
+- ARIA labels for filter buttons and interactive builders
+- Form inputs with associated labels
+- Minimum 4.5:1 text contrast maintained throughout

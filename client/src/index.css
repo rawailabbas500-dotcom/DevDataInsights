@@ -43,8 +43,8 @@
   --chart-3: 197 82% 42%;
   --chart-4: 43 87% 45%;
   --chart-5: 27 87% 52%;
-  --font-sans: Inter, Montserrat, system-ui, sans-serif;
-  --font-serif: Playfair Display, Cormorant Garamond, Georgia, serif;
+  --font-sans: Poppins, Quicksand, system-ui, sans-serif;
+  --font-serif: Poppins, Quicksand, system-ui, sans-serif;
   --font-mono: JetBrains Mono, Fira Code, monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(220 13% 8% / 0.00);

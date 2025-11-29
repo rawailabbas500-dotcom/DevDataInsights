@@ -1,155 +1,190 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import steakImage from "@assets/generated_images/gourmet_steak_signature_dish.png";
-import salmonImage from "@assets/generated_images/grilled_salmon_elegant_plating.png";
-import pastaImage from "@assets/generated_images/truffle_pasta_artisan_dish.png";
+import { Button } from "@/components/ui/button";
+import { Snowflake, Droplets, Plus } from "lucide-react";
+import taroImage from "@assets/generated_images/taro_boba_tea_purple.png";
+import brownSugarImage from "@assets/generated_images/brown_sugar_boba_tea.png";
+import matchaImage from "@assets/generated_images/matcha_green_boba_tea.png";
+import mangoImage from "@assets/generated_images/mango_passion_fruit_boba.png";
 
-interface MenuItem {
+interface DrinkItem {
+  id: string;
   name: string;
   description: string;
   price: number;
-  dietary?: string[];
-  featured?: boolean;
-  image?: string;
+  category: string;
+  image: string;
+  popular?: boolean;
 }
 
-interface MenuCategory {
-  name: string;
-  items: MenuItem[];
-}
-
-const menuData: MenuCategory[] = [
+const drinks: DrinkItem[] = [
   {
-    name: "Starters",
-    items: [
-      { name: "Burrata Caprese", description: "Heirloom tomatoes, fresh burrata, basil oil, aged balsamic", price: 18, dietary: ["GF", "V"] },
-      { name: "Tuna Tartare", description: "Yellowfin tuna, avocado, sesame, citrus ponzu", price: 22, dietary: ["GF"] },
-      { name: "French Onion Soup", description: "Caramelized onions, gruyère crouton, rich beef broth", price: 16 },
-      { name: "Seared Scallops", description: "Pan-seared scallops, cauliflower purée, brown butter", price: 26, dietary: ["GF"] },
-    ],
+    id: "1",
+    name: "Taro Milk Tea",
+    description: "Creamy taro root blended with fresh milk and tapioca pearls",
+    price: 6.5,
+    category: "milk-tea",
+    image: taroImage,
+    popular: true,
   },
   {
-    name: "Mains",
-    items: [
-      { name: "Prime Ribeye", description: "28-day aged prime beef, herb butter, roasted bone marrow, truffle fries", price: 68, dietary: ["GF"], featured: true, image: steakImage },
-      { name: "Atlantic Salmon", description: "Wild-caught salmon, asparagus, lemon beurre blanc, fingerling potatoes", price: 42, dietary: ["GF"], featured: true, image: salmonImage },
-      { name: "Truffle Tagliatelle", description: "Fresh pasta, black truffle cream, parmesan, wild mushrooms", price: 38, dietary: ["V"], featured: true, image: pastaImage },
-      { name: "Duck Breast", description: "Pan-roasted duck, cherry gastrique, root vegetables", price: 48, dietary: ["GF"] },
-      { name: "Lobster Risotto", description: "Arborio rice, butter-poached lobster, saffron, mascarpone", price: 56, dietary: ["GF"] },
-    ],
+    id: "2",
+    name: "Brown Sugar Boba",
+    description: "Tiger stripe caramelized brown sugar with fresh milk",
+    price: 7.0,
+    category: "milk-tea",
+    image: brownSugarImage,
+    popular: true,
   },
   {
-    name: "Desserts",
-    items: [
-      { name: "Chocolate Soufflé", description: "Valrhona chocolate, vanilla crème anglaise", price: 16, dietary: ["V"] },
-      { name: "Crème Brûlée", description: "Madagascar vanilla bean, caramelized sugar", price: 14, dietary: ["GF", "V"] },
-      { name: "Cheese Selection", description: "Artisan cheeses, honeycomb, seasonal fruits, house crackers", price: 24, dietary: ["V"] },
-      { name: "Seasonal Tart", description: "Fresh fruit tart, pastry cream, whipped cream", price: 14, dietary: ["V"] },
-    ],
+    id: "3",
+    name: "Matcha Latte",
+    description: "Premium Japanese matcha with creamy oat milk foam",
+    price: 6.75,
+    category: "specialty",
+    image: matchaImage,
+    popular: true,
+  },
+  {
+    id: "4",
+    name: "Mango Passion Fruit",
+    description: "Refreshing tropical blend with real fruit and popping boba",
+    price: 6.25,
+    category: "fruit-tea",
+    image: mangoImage,
+  },
+  {
+    id: "5",
+    name: "Classic Milk Tea",
+    description: "Traditional black tea with creamy milk and chewy pearls",
+    price: 5.5,
+    category: "milk-tea",
+    image: taroImage,
+  },
+  {
+    id: "6",
+    name: "Strawberry Lychee",
+    description: "Sweet strawberry meets floral lychee with aloe vera",
+    price: 6.25,
+    category: "fruit-tea",
+    image: mangoImage,
   },
 ];
 
-export function MenuSection() {
-  const [activeCategory, setActiveCategory] = useState("Mains");
+const categories = [
+  { id: "all", label: "All Drinks" },
+  { id: "milk-tea", label: "Milk Tea" },
+  { id: "fruit-tea", label: "Fruit Tea" },
+  { id: "specialty", label: "Specialty" },
+];
 
-  const currentCategory = menuData.find((c) => c.name === activeCategory);
-  const featuredItems = currentCategory?.items.filter((item) => item.featured) || [];
-  const regularItems = currentCategory?.items.filter((item) => !item.featured) || [];
+export function MenuSection() {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedDrink, setSelectedDrink] = useState<string | null>(null);
+
+  const filteredDrinks = activeCategory === "all" 
+    ? drinks 
+    : drinks.filter(d => d.category === activeCategory);
+
+  const handleAddDrink = (drinkName: string) => {
+    setSelectedDrink(drinkName);
+    setTimeout(() => setSelectedDrink(null), 2000);
+  };
 
   return (
-    <section id="menu" className="py-16 md:py-24 lg:py-32 bg-background" data-testid="menu-section">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="text-center mb-12 md:mb-16">
-          <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground mb-3">
+    <section id="drinks" className="py-12 md:py-24 bg-background" data-testid="drinks-section">
+      <div className="max-w-6xl mx-auto px-4 md:px-8">
+        <div className="text-center mb-8 md:mb-12">
+          <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground mb-2 font-medium">
             Our Menu
           </p>
-          <h2 className="font-serif text-3xl md:text-5xl font-light tracking-tight" data-testid="text-menu-title">
-            Culinary Excellence
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight" data-testid="text-drinks-title">
+            Fresh Drinks
           </h2>
-          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-            Each dish is thoughtfully crafted using the finest seasonal ingredients,
-            celebrating both tradition and innovation.
+          <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
+            Handcrafted with premium ingredients, made fresh for every order
           </p>
         </div>
 
-        <Tabs value={activeCategory} onValueChange={setActiveCategory} className="w-full">
-          <TabsList className="w-full max-w-md mx-auto grid grid-cols-3 mb-12">
-            {menuData.map((category) => (
-              <TabsTrigger
-                key={category.name}
-                value={category.name}
-                data-testid={`tab-menu-${category.name.toLowerCase()}`}
-              >
-                {category.name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-
-          {menuData.map((category) => (
-            <TabsContent key={category.name} value={category.name}>
-              {featuredItems.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                  {featuredItems.map((item) => (
-                    <Card key={item.name} className="overflow-hidden hover-elevate" data-testid={`card-menu-${item.name.toLowerCase().replace(/\s+/g, "-")}`}>
-                      {item.image && (
-                        <div className="aspect-square overflow-hidden">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                          />
-                        </div>
-                      )}
-                      <CardContent className="p-6">
-                        <div className="flex items-start justify-between gap-2 mb-2">
-                          <h3 className="font-serif text-xl">{item.name}</h3>
-                          <span className="font-mono text-lg">${item.price}</span>
-                        </div>
-                        <p className="text-sm text-muted-foreground mb-3">{item.description}</p>
-                        {item.dietary && (
-                          <div className="flex gap-1">
-                            {item.dietary.map((d) => (
-                              <Badge key={d} variant="secondary" className="text-xs">
-                                {d}
-                              </Badge>
-                            ))}
-                          </div>
-                        )}
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              )}
-
-              <div className="space-y-1">
-                {regularItems.map((item, index) => (
-                  <div
-                    key={item.name}
-                    className={`flex items-start justify-between gap-4 py-4 ${
-                      index !== regularItems.length - 1 ? "border-b border-border/50" : ""
-                    }`}
-                    data-testid={`item-menu-${item.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <h3 className="font-medium">{item.name}</h3>
-                        {item.dietary?.map((d) => (
-                          <Badge key={d} variant="secondary" className="text-xs">
-                            {d}
-                          </Badge>
-                        ))}
-                      </div>
-                      <p className="text-sm text-muted-foreground">{item.description}</p>
-                    </div>
-                    <span className="font-mono text-lg shrink-0">${item.price}</span>
-                  </div>
-                ))}
-              </div>
-            </TabsContent>
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {categories.map((cat) => (
+            <Button
+              key={cat.id}
+              variant={activeCategory === cat.id ? "default" : "outline"}
+              size="sm"
+              onClick={() => setActiveCategory(cat.id)}
+              className="rounded-full"
+              data-testid={`button-category-${cat.id}`}
+            >
+              {cat.label}
+            </Button>
           ))}
-        </Tabs>
+        </div>
+
+        {selectedDrink && (
+          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-chart-2 text-white px-6 py-3 rounded-full shadow-lg animate-in fade-in slide-in-from-bottom-4">
+            Added {selectedDrink} to order!
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+          {filteredDrinks.map((drink) => (
+            <Card 
+              key={drink.id} 
+              className="overflow-hidden hover-elevate group"
+              data-testid={`card-drink-${drink.id}`}
+            >
+              <div className="relative aspect-square overflow-hidden bg-muted">
+                <img
+                  src={drink.image}
+                  alt={drink.name}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {drink.popular && (
+                  <Badge className="absolute top-3 left-3 bg-chart-5 text-white">
+                    Popular
+                  </Badge>
+                )}
+              </div>
+              <CardContent className="p-6">
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <h3 className="text-xl font-semibold">{drink.name}</h3>
+                  <span className="text-lg font-bold text-chart-1">${drink.price.toFixed(2)}</span>
+                </div>
+                <p className="text-sm text-muted-foreground mb-4">{drink.description}</p>
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-3 text-muted-foreground">
+                    <button 
+                      className="flex items-center gap-1 text-xs hover:text-foreground transition-colors"
+                      onClick={() => console.log("Ice level")}
+                      data-testid={`button-ice-${drink.id}`}
+                    >
+                      <Snowflake className="h-4 w-4" />
+                      Ice
+                    </button>
+                    <button 
+                      className="flex items-center gap-1 text-xs hover:text-foreground transition-colors"
+                      onClick={() => console.log("Sweetness level")}
+                      data-testid={`button-sweet-${drink.id}`}
+                    >
+                      <Droplets className="h-4 w-4" />
+                      Sweet
+                    </button>
+                  </div>
+                  <Button 
+                    size="sm" 
+                    onClick={() => handleAddDrink(drink.name)}
+                    data-testid={`button-add-${drink.id}`}
+                  >
+                    <Plus className="h-4 w-4 mr-1" />
+                    Add
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
     </section>
   );
