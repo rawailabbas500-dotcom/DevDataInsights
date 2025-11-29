@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Leaf, Heart, Award } from "lucide-react";
-import shopImage from "@assets/generated_images/trendy_boba_shop_interior.png";
+import shopImage from "@assets/generated_images/presto_stake_house_islamabad_exterior.png";
 
 const values = [
   {

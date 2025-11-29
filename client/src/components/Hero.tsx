@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@assets/generated_images/colorful_boba_tea_drinks_lineup.png";
+import heroImage from "@assets/generated_images/presto_stake_house_islamabad_exterior.png";
 
 export function Hero() {
   const scrollToSection = (href: string) => {
