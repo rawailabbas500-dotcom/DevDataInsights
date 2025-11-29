@@ -1,102 +1,109 @@
-# Design Guidelines: Developer Data Analytics Tool
+# Design Guidelines: Modern Restaurant Website
 
 ## Design Approach
-**System**: Material Design 3 with developer-tool refinements inspired by Linear's typography clarity and Vercel's restraint. This provides robust mobile patterns for data-dense interfaces while maintaining the clean aesthetic developers expect.
+**Reference-Based**: Drawing from high-end hospitality (Eleven Madison Park, Noma) and boutique hotel aesthetics, combined with Airbnb Experiences' booking clarity. Emphasis on large-format food photography, generous whitespace, and refined typography that conveys sophistication.
 
 ## Typography System
-- **Headings**: Inter or SF Pro Display
-  - H1: text-3xl md:text-4xl font-bold (Dashboard titles)
-  - H2: text-2xl md:text-3xl font-semibold (Section headers)
-  - H3: text-lg md:text-xl font-semibold (Card titles)
-- **Body**: Inter or SF Pro Text
-  - Default: text-sm md:text-base (Tables, descriptions)
-  - Small: text-xs (Metadata, timestamps)
-- **Mono**: JetBrains Mono or Fira Code for data values, JSON previews, code snippets (text-sm)
+- **Display**: Playfair Display or Cormorant Garamond (serif for elegance)
+  - H1: text-5xl md:text-7xl font-normal tracking-tight (Hero headlines)
+  - H2: text-3xl md:text-5xl font-light (Section headers)
+  - H3: text-xl md:text-2xl font-normal (Menu categories)
+- **Body**: Inter or Montserrat (clean sans-serif)
+  - Default: text-base md:text-lg leading-relaxed (Descriptions)
+  - Small: text-sm (Metadata, hours, details)
+- **Accents**: Italicized serif for special menu items, awards
 
 ## Layout System
-**Spacing Primitives**: Tailwind units of 2, 4, 6, 8, 12, 16
-- Mobile padding: p-4 (containers), gap-4 (grids)
-- Desktop padding: p-6 md:p-8 (containers), gap-6 (grids)
-- Card spacing: p-4 md:p-6
-- Section spacing: py-8 md:py-12
+**Spacing Primitives**: Tailwind units of 4, 8, 12, 16, 24, 32
+- Section padding: py-16 md:py-24 lg:py-32
+- Content containers: max-w-7xl mx-auto px-6 md:px-8
+- Card spacing: p-8 md:p-12
+- Grid gaps: gap-8 md:gap-12
 
-**Grid Structure**:
-- Mobile: Single column, full-width cards with vertical stacking
-- Desktop: 2-column layout (sidebar navigation + main content), 3-column dashboard cards
-- Max container width: max-w-7xl mx-auto
-
-## Core Components
+## Core Sections & Components
 
 ### Navigation
-- **Mobile**: Bottom tab bar (fixed) with 4-5 primary actions: Upload, Dashboard, Insights, Filters, Settings
-- **Desktop**: Left sidebar (w-64) with collapsible sections, search bar at top
-- Sticky position for mobile tab bar, fixed for desktop sidebar
+- Transparent overlay on hero, transitions to solid on scroll
+- Logo left, navigation links center (Menu, Reservations, Gallery, About, Contact)
+- Reservation CTA button right (blurred background when over hero image)
+- Mobile: Hamburger menu with full-screen overlay
 
-### Data Upload Zone
-- Large touch target (min-h-48 on mobile, min-h-64 on desktop)
-- Prominent dashed border with clear drop zone indicator
-- File type badges (CSV, JSON) displayed as chips
-- Upload progress bar with percentage indicator
+### Hero Section
+- Full-viewport height (min-h-screen) with parallax scroll effect
+- Large hero image: Signature dish or elegant dining room ambiance
+- Centered typography: Restaurant name (H1) + tagline + primary CTA
+- CTAs with backdrop-blur-md bg-white/10 treatment
+- Subtle scroll indicator at bottom
 
-### Dashboard Cards
-- Elevated cards with rounded-lg borders
-- Each card contains: Icon + metric title + large number + sparkline trend
-- Mobile: Full-width stacked cards with gap-4
-- Desktop: grid-cols-3 with equal heights
-- Include micro-animations on data load (number count-up)
+### Menu Display
+- Section with category tabs or vertical navigation
+- Two-column grid layout: Item name + description left, price right
+- Categories as H3 headers with decorative divider lines
+- Featured dishes: Larger cards with food photography (grid-cols-1 md:grid-cols-2)
+- Dietary badges (GF, V, VG) as small pills
+- PDF download link for full menu
 
-### Data Table
-- **Mobile-optimized**: Horizontal scroll with sticky first column, swipe gestures for row actions
-- Compact row height (h-12) with text-sm
-- Alternating subtle row backgrounds for scannability
-- Column headers: font-semibold with sort indicators
-- Maximum 4 visible columns on mobile, expandable drawer for additional data
+### Reservation Section
+- Integrated booking form (Date picker, time slots, party size, special requests)
+- Two-column: Form left, restaurant information right (hours, phone, policies)
+- Availability calendar with touch-friendly date selection
+- Form validation with inline error messaging
+- Success confirmation with booking details
 
-### Visualization Charts
-- Touch-friendly tooltips (larger hit areas, min 44x44px)
-- Responsive chart sizing: Full-width on mobile, constrained on desktop
-- Time-series line charts with area fills for trends
-- Bar charts for distributions with horizontal orientation on mobile
-- Legend placement: Below chart on mobile, right side on desktop
+### Gallery
+- Masonry grid layout (3-4 columns desktop, 2 mobile)
+- Mix of food photography, interior shots, team at work
+- Lightbox modal on image click with navigation arrows
+- Images: 8-12 curated photos showcasing atmosphere and cuisine
 
-### Insight Cards
-- Distinctive colored left border accent (info/warning/success states)
-- Icon + headline + description + CTA button layout
-- Collapsible detail sections using accordion pattern
-- Mobile: Full-width, Desktop: 2-column grid
+### About/Story Section
+- Split layout: Chef photo/kitchen action left, narrative text right
+- Awards and recognition badges displayed as grid
+- Press quotes with publication logos
+- Optional: Video background of kitchen activity (muted autoplay)
 
-### Filter Interface
-- Mobile: Bottom sheet drawer (slides up from bottom)
-- Desktop: Right sidebar panel (w-80)
-- Quick filter chips at top with clear-all action
-- Date range picker optimized for touch
-- Search with debounced autocomplete
+### Location & Contact
+- Two-column: Embedded map left, contact details right
+- Address, phone, email, hours clearly formatted
+- Social media links (Instagram, Facebook prominent for food photos)
+- Parking and transit directions
 
-### Empty States
-- Centered layout with illustration placeholder
-- Clear heading + description + primary action button
-- Friendly, helpful copy encouraging first upload
+### Footer
+- Three-column: Quick links, Hours, Newsletter signup
+- Social proof: Instagram feed preview (4 recent photos)
+- Copyright, privacy policy, accessibility statement
 
 ## Interactive Patterns
-- Touch targets: Minimum 44x44px for all tappable elements
-- Pull-to-refresh on mobile dashboard
-- Swipe gestures: Left swipe for delete, right swipe for details
-- Loading states: Skeleton screens for data tables/charts
-- Error states: Inline validation with helpful messages
-
-## Accessibility
-- Focus indicators on all interactive elements (ring-2 ring-offset-2)
-- ARIA labels for icon-only buttons
-- Semantic HTML: tables for data, nav for navigation
-- Color-independent indicators (icons + text, not just color)
-- Minimum contrast ratio 4.5:1 for text
+- Smooth scroll between sections (scroll-behavior: smooth)
+- Hover states on menu items reveal full descriptions
+- Image zoom on hover in gallery
+- Form fields with floating labels
+- Loading states for reservation form submission
+- Toast notifications for form success/errors
 
 ## Icons
-**Library**: Heroicons (outline for navigation, solid for actions)
-- Upload: arrow-up-tray
-- Insights: light-bulb
-- Filters: funnel
-- Charts: chart-bar, chart-line
-- Actions: trash, eye, download
+**Library**: Heroicons (outline style for sophistication)
+- Reservations: calendar
+- Location: map-pin
+- Phone: phone
+- Menu: document-text
+- Instagram: camera
+- Awards: star
 
-No images required - this is a utility-focused data tool where functionality takes precedence over visual storytelling.
+## Images
+**Critical photographic content**:
+1. **Hero**: Full-width hero image of signature dish with elegant plating or atmospheric dining room (high-resolution, professionally shot)
+2. **Menu Featured Items**: 4-6 hero dishes with professional food photography
+3. **Gallery**: 10-12 images mixing food close-ups, dining room ambiance, chef portraits, wine cellar
+4. **About**: Chef portrait and kitchen action shots
+5. **Footer Instagram**: 4 recent social media food photos
+
+All images should be high-quality, professionally lit, with consistent warm tones suggesting ambiance and appetite appeal.
+
+## Accessibility
+- Semantic HTML throughout (nav, main, section, article)
+- Alt text for all food and atmosphere photography
+- Focus indicators: ring-2 ring-offset-4
+- ARIA labels for icon-only elements
+- Form labels properly associated with inputs
+- Minimum 4.5:1 contrast for all text
