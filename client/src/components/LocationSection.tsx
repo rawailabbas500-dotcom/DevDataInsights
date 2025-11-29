@@ -100,14 +100,6 @@ export function LocationSection() {
 
           </div>
         </div>
-
-        <div className="mt-12 rounded-lg overflow-hidden">
-          <img
-            src={shopImage}
-            alt="Inside Presto boba shop"
-            className="w-full h-48 md:h-64 object-cover"
-          />
-        </div>
       </div>
     </section>
   );
