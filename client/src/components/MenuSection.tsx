@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Snowflake, Droplets, Plus } from "lucide-react";
 import taroImage from "@assets/generated_images/taro_boba_tea_purple.png";
 import brownSugarImage from "@assets/generated_images/brown_sugar_boba_tea.png";
-import matchaImage from "@assets/generated_images/matcha_green_boba_tea.png";
+import strawberryImage from "@assets/generated_images/vibrant_strawberry_boba_tea.png";
 import mangoImage from "@assets/generated_images/mango_passion_fruit_boba.png";
 
 interface DrinkItem {
@@ -43,7 +43,7 @@ const drinks: DrinkItem[] = [
     description: "Sweet and refreshing strawberry boba with natural fruit flavor",
     price: 6.25,
     category: "all",
-    image: matchaImage,
+    image: strawberryImage,
   },
   {
     id: "4",
