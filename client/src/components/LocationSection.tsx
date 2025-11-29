@@ -8,7 +8,7 @@ const locations = [
   {
     id: "1",
     name: "Presto Stake House",
-    address: "DHA Phase 2",
+    address: "DHA Phase 2, Central Park",
     city: "Islamabad, Pakistan",
     phone: "+923481551272",
     hours: "11AM - 2AM Daily",
@@ -40,14 +40,14 @@ export function LocationSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="rounded-lg overflow-hidden h-[300px] md:h-[400px] lg:h-full">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100939.98555098464!2d-122.507640204439!3d37.757814996609724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80859a6d00690021%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1635180000000!5m2!1sen!2sus"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.8657255826757!2d74.34557561111111!3d33.83526660000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df66b6d0000001%3A0x1234567890abcdef!2sDHA%20Phase%202%2C%20Central%20Park%2C%20Islamabad!5e0!3m2!1sen!2spk!4v1635180000000"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Store locations map"
+              title="Presto Stake House location map"
               data-testid="map-embed"
             />
           </div>
